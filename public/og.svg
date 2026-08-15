@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+  <title id="title">Pulse - Avaliação de Liderança</title>
+  <desc id="description">Feedback que impulsiona crescimento</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a4a3b" />
+      <stop offset="1" stop-color="#06352d" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#background)" />
+  <circle cx="1110" cy="70" r="230" fill="none" stroke="#f04c32" stroke-width="52" />
+
+  <g transform="translate(72 68)">
+    <circle cx="38" cy="38" r="30" fill="none" stroke="#f04c32" stroke-width="12" stroke-dasharray="154 40" stroke-linecap="round" />
+    <circle cx="38" cy="38" r="10" fill="#f04c32" />
+    <text x="88" y="54" fill="#fffaf0" font-family="Arial, sans-serif" font-size="48" font-weight="700">Pulse</text>
+  </g>
+
+  <text x="72" y="268" fill="#fffaf0" font-family="Georgia, serif" font-size="74">
+    <tspan x="72" dy="0">Feedback que</tspan>
+    <tspan x="72" dy="86">impulsiona crescimento.</tspan>
+  </text>
+  <text x="76" y="474" fill="#b9c9b1" font-family="Arial, sans-serif" font-size="25">
+    Avaliações semanais para líderes e equipes.
+  </text>
+
+  <g transform="translate(795 224)" fill="#fffaf0" stroke="#d8ddcf" stroke-width="2">
+    <rect x="70" y="0" width="205" height="100" rx="16" />
+    <rect x="0" y="178" width="165" height="90" rx="16" />
+    <rect x="205" y="178" width="165" height="90" rx="16" />
+  </g>
+  <g stroke="#d8ddcf" stroke-width="5" fill="none">
+    <path d="M967 324v50M877 374h180M877 374v28M1057 374v28" />
+  </g>
+  <g fill="#0a4a3b">
+    <circle cx="922" cy="264" r="22" />
+    <path d="M886 307c5-28 20-40 36-40s31 12 36 40z" />
+    <circle cx="840" cy="438" r="17" />
+    <path d="M812 471c4-21 15-30 28-30s24 9 28 30z" />
+    <circle cx="1045" cy="438" r="17" />
+    <path d="M1017 471c4-21 15-30 28-30s24 9 28 30z" />
+  </g>
+  <g fill="#8ea184">
+    <rect x="978" y="255" width="84" height="9" rx="4" />
+    <rect x="978" y="278" width="62" height="9" rx="4" />
+    <rect x="886" y="432" width="55" height="8" rx="4" />
+    <rect x="886" y="452" width="42" height="8" rx="4" />
+    <rect x="1091" y="432" width="55" height="8" rx="4" />
+    <rect x="1091" y="452" width="42" height="8" rx="4" />
+  </g>
+</svg>
