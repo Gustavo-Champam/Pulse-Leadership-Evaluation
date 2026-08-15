@@ -16,6 +16,7 @@ O objetivo do projeto é centralizar as avaliações, aplicar as regras de negó
 - Seis critérios de avaliação, com notas de **1 a 4**.
 - Cálculo automático da nota final com base nos pesos das perguntas.
 - Histórico de avaliações por colaborador.
+- Exibição da última avaliação mesmo ao consultar um ciclo diferente.
 - Bloqueio de avaliações após o envio.
 - Proteção contra avaliações duplicadas no mesmo ciclo.
 - Priorização da avaliação realizada pela liderança mais alta quando houver mais de uma avaliação no ciclo.

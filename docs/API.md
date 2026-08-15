@@ -20,13 +20,34 @@ Retorna as seis perguntas, seus pesos e a ordem usada na tela.
 
 Recebe `cycle` na query string, no formato de semana ISO. A resposta contém os
 subordinados diretos e indiretos, a avaliação que prevalece no ciclo e a
-indicação de quem ainda pode ser avaliado pelo líder atual.
+indicação de quem ainda pode ser avaliado pelo líder atual. Cada integrante
+também traz a avaliação mais recente, independentemente do ciclo consultado.
 
 Exemplo:
 
 ```http
 GET /api/leaders/4/team?cycle=2026-W33
 ```
+
+Os campos com prefixo `effective_` representam a avaliação efetiva do ciclo
+selecionado. Os campos com prefixo `latest_` representam a avaliação mais
+recente disponível:
+
+```json
+{
+  "effective_evaluation_id": null,
+  "effective_evaluator_name": null,
+  "effective_weighted_score": null,
+  "latest_evaluation_id": 12,
+  "latest_evaluator_name": "David Okafor",
+  "latest_weighted_score": 3.4,
+  "latest_cycle": "2026-W32",
+  "can_evaluate": true
+}
+```
+
+Essa separação permite consultar ou preencher uma semana sem perder a
+referência da última avaliação registrada para a pessoa.
 
 ### `GET /evaluations/{evaluation_id}`
 
