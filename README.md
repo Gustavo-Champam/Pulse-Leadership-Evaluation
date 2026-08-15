@@ -10,16 +10,16 @@ O objetivo do projeto é centralizar as avaliações, aplicar as regras de negó
 
 ## ✨ Principais funcionalidades
 
-* Avaliações organizadas por **ciclos semanais ISO**.
-* Lideranças podem avaliar colaboradores abaixo delas na hierarquia.
-* Suporte a **subordinados diretos e indiretos**.
-* Seis critérios de avaliação, com notas de **1 a 4**.
-* Cálculo automático da nota final com base nos pesos das perguntas.
-* Histórico de avaliações por colaborador.
-* Bloqueio de avaliações após o envio.
-* Proteção contra avaliações duplicadas no mesmo ciclo.
-* Priorização da avaliação realizada pela liderança mais alta quando houver mais de uma avaliação no ciclo.
-* Validação de permissões e regras de negócio no backend.
+- Avaliações organizadas por **ciclos semanais ISO**.
+- Lideranças podem avaliar colaboradores abaixo delas na hierarquia.
+- Suporte a **subordinados diretos e indiretos**.
+- Seis critérios de avaliação, com notas de **1 a 4**.
+- Cálculo automático da nota final com base nos pesos das perguntas.
+- Histórico de avaliações por colaborador.
+- Bloqueio de avaliações após o envio.
+- Proteção contra avaliações duplicadas no mesmo ciclo.
+- Priorização da avaliação realizada pela liderança mais alta quando houver mais de uma avaliação no ciclo.
+- Validação de permissões e regras de negócio no backend.
 
 ---
 
@@ -27,30 +27,30 @@ O objetivo do projeto é centralizar as avaliações, aplicar as regras de negó
 
 ### Frontend
 
-* Next.js
-* React
-* TypeScript
-* CSS
+- Next.js
+- React
+- TypeScript
+- CSS
 
 ### Backend
 
-* Python 3.12
-* FastAPI
-* Pydantic
+- Python 3.12
+- FastAPI
+- Pydantic
 
 ### Banco de dados
 
-* SQLite
+- SQLite
 
 ### Testes
 
-* Pytest
-* Node.js Test Runner
+- Pytest
+- Node.js Test Runner
 
 ### Ambiente local
 
-* Docker
-* Docker Compose
+- Docker
+- Docker Compose
 
 ---
 
@@ -64,8 +64,8 @@ docker compose up --build
 
 Depois que os serviços forem iniciados:
 
-* Aplicação: `http://localhost:3000`
-* Swagger / documentação da API: `http://localhost:8000/docs`
+- Aplicação: `http://localhost:3000`
+- Swagger / documentação da API: `http://localhost:8000/docs`
 
 O Docker Compose conecta o frontend e a API por meio da rede:
 
@@ -87,9 +87,9 @@ Dessa forma, os dados permanecem disponíveis mesmo após reiniciar ou recriar o
 
 Para executar o projeto diretamente na máquina, é necessário ter instalado:
 
-* Node.js `22.13+`
-* npm
-* Python `3.10+`
+- Node.js `22.13+`
+- npm
+- Python `3.10+`
 
 ### 1. Configurando a API
 
@@ -200,11 +200,11 @@ O **React/Next.js** é responsável pela experiência de usuário e pelo consumo
 
 O **backend em FastAPI** concentra as regras de negócio, incluindo:
 
-* permissões de acesso;
-* validação da hierarquia;
-* cálculo das notas;
-* prevenção de avaliações duplicadas;
-* bloqueio de avaliações já enviadas.
+- permissões de acesso;
+- validação da hierarquia;
+- cálculo das notas;
+- prevenção de avaliações duplicadas;
+- bloqueio de avaliações já enviadas.
 
 A camada de serviço acessa o SQLite utilizando queries parametrizadas.
 
@@ -258,8 +258,8 @@ Uma liderança pode avaliar ou consultar apenas colaboradores posicionados abaix
 
 Isso inclui tanto:
 
-* subordinados diretos;
-* quanto subordinados indiretos.
+- subordinados diretos;
+- quanto subordinados indiretos.
 
 ### Avaliação por ciclo
 
@@ -295,9 +295,9 @@ Após o envio, uma avaliação é considerada definitiva.
 
 Ela não pode ser:
 
-* editada;
-* reenviada;
-* apagada.
+- editada;
+- reenviada;
+- apagada.
 
 Essa regra garante a integridade do histórico de avaliações.
 
