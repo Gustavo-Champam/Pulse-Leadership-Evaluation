@@ -88,3 +88,24 @@ test("keeps the identity switch local and authorization in the API", async () =>
   assert.match(api, /BEGIN IMMEDIATE/);
   assert.match(api, /Esta liderança já enviou a avaliação/);
 });
+
+test("shows the latest evaluation independently from the selected cycle", async () => {
+  const [list, history, types] = await Promise.all([
+    readFile(
+      new URL("../app/components/EvaluationList.tsx", import.meta.url),
+      "utf8",
+    ),
+    readFile(
+      new URL("../app/components/EvaluationHistory.tsx", import.meta.url),
+      "utf8",
+    ),
+    readFile(new URL("../app/lib/evaluations.ts", import.meta.url), "utf8"),
+  ]);
+
+  assert.match(types, /latest_evaluation_id: number \| null/);
+  assert.match(types, /latest_cycle: string \| null/);
+  assert.match(list, /Última avaliação · Nota/);
+  assert.match(list, /person\.latest_evaluation_id/);
+  assert.match(history, /Última avaliação:/);
+  assert.match(history, /person\.latest_weighted_score/);
+});

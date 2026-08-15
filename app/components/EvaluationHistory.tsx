@@ -36,10 +36,15 @@ export function EvaluationHistory({
             <span>
               <strong>{person.name}</strong>
               <small>{person.position_name}</small>
+              <small>
+                {person.latest_cycle
+                  ? `Última avaliação: ${person.latest_cycle}`
+                  : "Sem avaliações registradas"}
+              </small>
             </span>
             <span className="history-score">
-              {person.effective_weighted_score
-                ? person.effective_weighted_score.toFixed(2).replace(".", ",")
+              {person.latest_weighted_score !== null
+                ? person.latest_weighted_score.toFixed(2).replace(".", ",")
                 : "—"}
             </span>
             <span aria-hidden="true">→</span>

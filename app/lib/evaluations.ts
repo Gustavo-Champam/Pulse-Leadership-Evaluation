@@ -24,6 +24,10 @@ export type TeamMember = {
   effective_evaluation_id: number | null;
   effective_evaluator_name: string | null;
   effective_weighted_score: number | null;
+  latest_evaluation_id: number | null;
+  latest_evaluator_name: string | null;
+  latest_weighted_score: number | null;
+  latest_cycle: string | null;
   can_evaluate: boolean;
 };
 

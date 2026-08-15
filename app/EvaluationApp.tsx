@@ -133,8 +133,12 @@ export function EvaluationApp() {
     setConfirming(false);
   }
 
-  async function showEvaluation(person: TeamMember) {
-    if (!person.effective_evaluation_id) return;
+  async function showEvaluation(
+    person: TeamMember,
+    evaluationId = person.effective_evaluation_id ??
+      person.latest_evaluation_id,
+  ) {
+    if (!evaluationId) return;
 
     setMember(person);
     setDetail(null);
@@ -142,7 +146,7 @@ export function EvaluationApp() {
     try {
       setDetail(
         await requestApi<EvaluationDetail>(
-          `/evaluations/${person.effective_evaluation_id}?viewer_id=${leaderId}`,
+          `/evaluations/${evaluationId}?viewer_id=${leaderId}`,
         ),
       );
     } catch (reason) {
@@ -292,7 +296,9 @@ export function EvaluationApp() {
               team={team}
               loading={loading}
               onStartEvaluation={startEvaluation}
-              onShowEvaluation={(person) => void showEvaluation(person)}
+              onShowEvaluation={(person, evaluationId) =>
+                void showEvaluation(person, evaluationId)
+              }
             />
           ) : (
             <EvaluationHistory

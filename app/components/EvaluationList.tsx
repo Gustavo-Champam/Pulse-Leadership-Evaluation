@@ -15,7 +15,7 @@ type EvaluationListProps = {
   team: TeamResponse | null;
   loading: boolean;
   onStartEvaluation: (member: TeamMember) => void;
-  onShowEvaluation: (member: TeamMember) => void;
+  onShowEvaluation: (member: TeamMember, evaluationId?: number | null) => void;
 };
 
 const filters: RelationshipFilter[] = ["Todos", "Direto", "Indireto"];
@@ -115,19 +115,19 @@ export function EvaluationList({
                 <h3>{person.name}</h3>
                 <p>{person.position_name}</p>
               </div>
-              {person.effective_evaluation_id && (
+              {person.latest_evaluation_id && (
                 <button
                   className="evaluation-badge"
-                  onClick={() => onShowEvaluation(person)}
+                  onClick={() =>
+                    onShowEvaluation(person, person.latest_evaluation_id)
+                  }
                   type="button"
                 >
                   <span>
-                    Nota{" "}
-                    {person.effective_weighted_score
-                      ?.toFixed(2)
-                      .replace(".", ",")}
+                    Última avaliação · Nota{" "}
+                    {person.latest_weighted_score?.toFixed(2).replace(".", ",")}
                   </span>
-                  por {person.effective_evaluator_name}
+                  {person.latest_cycle} · por {person.latest_evaluator_name}
                 </button>
               )}
               <button
@@ -135,7 +135,7 @@ export function EvaluationList({
                 onClick={() =>
                   person.can_evaluate
                     ? onStartEvaluation(person)
-                    : onShowEvaluation(person)
+                    : onShowEvaluation(person, person.effective_evaluation_id)
                 }
                 type="button"
               >
