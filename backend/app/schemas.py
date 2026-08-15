@@ -68,6 +68,10 @@ class TeamMember(Employee):
     effective_evaluation_id: int | None
     effective_evaluator_name: str | None
     effective_weighted_score: float | None
+    latest_evaluation_id: int | None
+    latest_evaluator_name: str | None
+    latest_weighted_score: float | None
+    latest_cycle: str | None
     can_evaluate: bool
 
 

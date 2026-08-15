@@ -133,12 +133,28 @@ def get_team(connection: sqlite3.Connection, leader_id: int, cycle: str) -> dict
             FROM evaluation ev
             LEFT JOIN min_levels ml ON ml.id = ev.evaluator_id
             WHERE ev.cycle_year = :year AND ev.cycle_week = :week
+        ),
+        ranked_latest_evaluations AS (
+            SELECT ev.*,
+                   ROW_NUMBER() OVER (
+                     PARTITION BY ev.evaluatee_id
+                     ORDER BY ev.cycle_year DESC, ev.cycle_week DESC,
+                              COALESCE(ml.level, 999) ASC,
+                              ev.submitted_at DESC, ev.id DESC
+                   ) AS latest_rank
+            FROM evaluation ev
+            LEFT JOIN min_levels ml ON ml.id = ev.evaluator_id
         )
         SELECT e.id, e.name, e.email, e.position_name, ud.depth,
                own.id AS own_evaluation_id,
                effective.id AS effective_evaluation_id,
                evaluator.name AS effective_evaluator_name,
-               effective.weighted_score AS effective_weighted_score
+               effective.weighted_score AS effective_weighted_score,
+               latest.id AS latest_evaluation_id,
+               latest_evaluator.name AS latest_evaluator_name,
+               latest.weighted_score AS latest_weighted_score,
+               latest.cycle_year AS latest_cycle_year,
+               latest.cycle_week AS latest_cycle_week
         FROM unique_descendants ud
         JOIN employee e ON e.id = ud.id
         LEFT JOIN evaluation own
@@ -147,6 +163,9 @@ def get_team(connection: sqlite3.Connection, leader_id: int, cycle: str) -> dict
         LEFT JOIN ranked_evaluations effective
           ON effective.evaluatee_id = e.id AND effective.hierarchy_rank = 1
         LEFT JOIN employee evaluator ON evaluator.id = effective.evaluator_id
+        LEFT JOIN ranked_latest_evaluations latest
+          ON latest.evaluatee_id = e.id AND latest.latest_rank = 1
+        LEFT JOIN employee latest_evaluator ON latest_evaluator.id = latest.evaluator_id
         ORDER BY ud.depth, e.name
         """,
         {"leader_id": leader_id, "year": year, "week": week},
@@ -155,6 +174,11 @@ def get_team(connection: sqlite3.Connection, leader_id: int, cycle: str) -> dict
     completed = 0
     for row in rows:
         member = dict(row)
+        latest_year = member.pop("latest_cycle_year")
+        latest_week = member.pop("latest_cycle_week")
+        member["latest_cycle"] = (
+            f"{latest_year}-W{latest_week:02d}" if latest_year is not None else None
+        )
         member["relationship"] = "Direto" if member["depth"] == 1 else "Indireto"
         member["can_evaluate"] = member["own_evaluation_id"] is None
         completed += int(not member["can_evaluate"])

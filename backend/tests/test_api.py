@@ -19,11 +19,16 @@ def client(tmp_path, monkeypatch):
         yield test_client
 
 
-def payload(evaluator_id: int, evaluatee_id: int, score: int = 3) -> dict:
+def payload(
+    evaluator_id: int,
+    evaluatee_id: int,
+    score: int = 3,
+    cycle: str = "2026-W33",
+) -> dict:
     return {
         "evaluator_id": evaluator_id,
         "evaluatee_id": evaluatee_id,
-        "cycle": "2026-W33",
+        "cycle": cycle,
         "responses": [
             {"question_id": question_id, "score": score}
             for question_id in range(1, 7)
@@ -70,6 +75,21 @@ def test_highest_leadership_evaluation_is_effective(client: TestClient):
     henry = next(member for member in team["members"] if member["id"] == 8)
     assert henry["effective_evaluator_name"] == "Alice Hartman"
     assert henry["effective_weighted_score"] == 4
+
+
+def test_team_includes_latest_evaluation_outside_selected_cycle(client: TestClient):
+    older = payload(1, 8, 4, cycle="2026-W32")
+    latest = payload(4, 8, 2, cycle="2026-W33")
+    assert client.post("/api/evaluations", json=older).status_code == 201
+    assert client.post("/api/evaluations", json=latest).status_code == 201
+
+    team = client.get("/api/leaders/4/team", params={"cycle": "2026-W34"}).json()
+    henry = next(member for member in team["members"] if member["id"] == 8)
+
+    assert henry["effective_evaluation_id"] is None
+    assert henry["latest_cycle"] == "2026-W33"
+    assert henry["latest_evaluator_name"] == "David Okafor"
+    assert henry["latest_weighted_score"] == 2
 
 
 def test_employee_cannot_view_own_evaluation(client: TestClient):
